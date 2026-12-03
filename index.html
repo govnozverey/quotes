@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Цитаты великих людей</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      max-width: 640px;
+      width: 100%;
+      padding: 48px 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: opacity 0.25s ease;
+    }
+
+    .quote-mark {
+      font-size: 48px;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.3;
+      margin-bottom: 12px;
+      font-family: Georgia, serif;
+    }
+
+    blockquote {
+      font-size: 22px;
+      line-height: 1.5;
+      font-weight: 500;
+      margin-bottom: 20px;
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    cite {
+      display: block;
+      font-style: normal;
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    button {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 12px 28px;
+      font-size: 16px;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      background-color: var(--accent-hover);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 32px 24px;
+      }
+      blockquote {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="quote-mark">«</div>
+    <blockquote id="quote-text"></blockquote>
+    <cite id="quote-author"></cite>
+    <button id="next-btn" type="button">Следующая цитата</button>
+  </main>
+
+  <script>
+    const quotes = [
+      {
+        text: "Единственный способ делать великие дела — любить то, что вы делаете.",
+        author: "Стив Джобс"
+      },
+      {
+        text: "Логика может привести вас от пункта А к пункту Б, а воображение — куда угодно.",
+        author: "Альберт Эйнштейн"
+      },
+      {
+        text: "Успех — это способность идти от поражения к поражению, не теряя энтузиазма.",
+        author: "Уинстон Черчилль"
+      },
+      {
+        text: "Начинать всегда стоит с того, что сеет сомнения.",
+        author: "Борис Стругацкий"
+      },
+      {
+        text: "Труднее всего начать действовать, всё остальное зависит только от упорства.",
+        author: "Амелия Эрхарт"
+      },
+      {
+        text: "Сложнее всего — это решение действовать, остальное зависит только от упорства.",
+        author: "Лев Толстой"
+      },
+      {
+        text: "Будьте изменением, которое вы хотите видеть в мире.",
+        author: "Махатма Ганди"
+      },
+      {
+        text: "Если ты способен выдумать что-то, ты способен и сделать это.",
+        author: "Уолт Дисней"
+      },
+      {
+        text: "Жизнь — это то, что с тобой происходит, пока ты строишь планы.",
+        author: "Джон Леннон"
+      },
+      {
+        text: "Счастье — это не станция назначения, а способ путешествовать.",
+        author: "Маргарет Ли Ранбек"
+      }
+    ];
+
+    const textEl = document.getElementById("quote-text");
+    const authorEl = document.getElementById("quote-author");
+    const btnEl = document.getElementById("next-btn");
+    let currentIndex = -1;
+
+    function showRandomQuote() {
+      let nextIndex;
+      do {
+        nextIndex = Math.floor(Math.random() * quotes.length);
+      } while (nextIndex === currentIndex && quotes.length > 1);
+
+      currentIndex = nextIndex;
+      textEl.textContent = quotes[currentIndex].text;
+      authorEl.textContent = "— " + quotes[currentIndex].author;
+    }
+
+    btnEl.addEventListener("click", showRandomQuote);
+    showRandomQuote();
+  </script>
+</body>
+</html>
